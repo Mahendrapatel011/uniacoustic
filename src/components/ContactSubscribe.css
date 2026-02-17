@@ -1,0 +1,207 @@
+.contact-subscribe-container {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 100px auto;
+    padding: 0 20px;
+}
+
+/* Talk Banner Section */
+.talk-banner {
+    width: 100%;
+    height: 500px;
+    background-image: url('https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?q=80&w=1400&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    border-radius: 40px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 40px;
+}
+
+.talk-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.1);
+    /* Subtle dark overlay */
+}
+
+.talk-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    padding: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.talk-title {
+    font-size: 80px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Newsletter Box */
+.newsletter-box {
+    background: white;
+    width: 320px;
+    border-radius: 25px;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    margin-top: 100px;
+}
+
+.newsletter-header {
+    background: white;
+    padding: 20px 25px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.newsletter-header h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111;
+    line-height: 1.4;
+}
+
+.newsletter-body {
+    padding: 20px 25px;
+}
+
+.newsletter-body p {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.email-input-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 5px 10px;
+    transition: border-color 0.3s ease;
+}
+
+.email-input-wrapper:focus-within {
+    border-color: #333;
+}
+
+.email-input-wrapper input {
+    flex: 1;
+    border: none;
+    padding: 8px 5px;
+    font-size: 13px;
+    outline: none;
+    color: #333;
+}
+
+.arrow-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    color: #666;
+}
+
+.arrow-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Services Grid */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.service-card {
+    background-color: #f7f7f7;
+    border-radius: 20px;
+    padding: 40px 30px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+}
+
+.service-icon {
+    width: 60px;
+    height: 60px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.service-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.service-card h4 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111;
+}
+
+.service-card p {
+    font-size: 14px;
+    color: #666;
+    font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .talk-content {
+        flex-direction: column;
+        padding: 40px;
+    }
+
+    .talk-title {
+        font-size: 60px;
+    }
+
+    .newsletter-box {
+        margin-top: 40px;
+        width: 100%;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 640px) {
+    .talk-title {
+        font-size: 40px;
+    }
+
+    .talk-banner {
+        height: auto;
+        min-height: 400px;
+    }
+}

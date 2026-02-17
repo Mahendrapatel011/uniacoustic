@@ -1,0 +1,131 @@
+.recommended-container {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 100px auto;
+    padding: 0 20px;
+}
+
+.recommended-header h2 {
+    font-size: 42px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 40px;
+}
+
+.recommended-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.recommended-card {
+    position: relative;
+    border-radius: 25px;
+    overflow: hidden;
+    height: 450px;
+    cursor: pointer;
+}
+
+.recommended-image-wrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.recommended-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.recommended-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.15);
+    /* Light overlay by default */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.4s ease;
+}
+
+.recommended-title {
+    color: white;
+    font-size: 36px;
+    font-weight: 700;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.4s ease, opacity 0.4s ease;
+    z-index: 2;
+    position: absolute;
+    top: 40%;
+}
+
+.view-all-overlay {
+    width: 120px;
+    height: 120px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 3;
+}
+
+/* Hover Effects */
+.recommended-card:hover img {
+    transform: scale(1.05);
+}
+
+.recommended-card:hover .recommended-overlay {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.recommended-card:hover .recommended-title {
+    transform: translateY(-20px);
+}
+
+.recommended-card:hover .view-all-overlay {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .recommended-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .recommended-card {
+        height: 350px;
+    }
+
+    .recommended-header h2 {
+        font-size: 32px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 640px) {
+    .recommended-title {
+        font-size: 28px;
+    }
+
+    .view-all-overlay {
+        width: 90px;
+        height: 90px;
+        font-size: 13px;
+    }
+}

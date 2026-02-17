@@ -1,0 +1,110 @@
+.product-card {
+    background-color: #f7f7f7;
+    border: 1px solid #e0e0e0;
+    /* Added subtle dark border */
+    border-radius: 20px;
+    /* Slightly more rounded like the image */
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border-color: #ccc;
+    /* Darken border on hover */
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.card-tag {
+    background: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #111;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.card-colors {
+    font-size: 12px;
+    color: #666;
+    font-weight: 500;
+}
+
+.card-image {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    /* Removed padding for full look */
+    min-height: 250px;
+    margin: 10px -20px;
+    /* Pull image to edges if needed, but keeping it inside for now */
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    max-height: 250px;
+    object-fit: cover;
+    /* This will make it 'full' */
+    /* mix-blend-mode: multiply; Removed to show full original image colors */
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 15px;
+}
+
+.product-info h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.product-info p {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111;
+}
+
+.add-to-cart {
+    background: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    color: #333;
+}
+
+.add-to-cart:hover {
+    background: #333;
+    color: white;
+    transform: scale(1.1);
+}
+
+.add-to-cart svg {
+    width: 18px;
+    height: 18px;
+}

@@ -1,0 +1,273 @@
+.shop-page-wrapper {
+    background-color: #fff;
+    min-height: 100vh;
+}
+
+.shop-container {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 40px 20px 100px;
+    /* Reduced top padding (from 120px) */
+}
+
+/* Shop Banner */
+.shop-banner {
+    width: 100%;
+    height: 450px;
+    /* Tall aesthetic banner */
+    background-size: cover;
+    background-position: center;
+    border-radius: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+}
+
+.banner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.9));
+    z-index: 1;
+}
+
+.banner-content {
+    max-width: 700px;
+    position: relative;
+    z-index: 2;
+    padding: 0 20px;
+}
+
+.region-badge {
+    background: #333;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+    display: inline-block;
+    letter-spacing: 1px;
+}
+
+.banner-content h1 {
+    font-size: 64px;
+    font-weight: 800;
+    color: #111;
+    margin-bottom: 20px;
+    letter-spacing: -3px;
+    line-height: 1;
+}
+
+.banner-content p {
+    font-size: 18px;
+    color: #444;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+/* Shop Controls */
+.shop-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    padding: 0 10px;
+}
+
+.filter-group {
+    display: flex;
+    gap: 15px;
+}
+
+.filter-group button {
+    background: none;
+    border: 1px solid #ddd;
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-group button.active,
+.filter-group button:hover {
+    background: #333;
+    color: white;
+    border-color: #333;
+}
+
+.sort-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #666;
+}
+
+.sort-box select {
+    border: none;
+    font-weight: 700;
+    color: #111;
+    outline: none;
+    cursor: pointer;
+    background: transparent;
+}
+
+/* Shop Grid */
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.shop-card-wrapper {
+    position: relative;
+}
+
+.currency-overlay {
+    position: absolute;
+    bottom: 24px;
+    left: 20px;
+    font-weight: 800;
+    font-size: 16px;
+    color: #111;
+    pointer-events: none;
+}
+
+/* Regional THEMES */
+
+/* India Theme - Warm Accents */
+.india-theme .shop-banner {
+    background: linear-gradient(135deg, #fdf5e6 0%, #f7f7f7 100%);
+}
+
+.india-theme .region-badge {
+    background: #d2691e;
+}
+
+/* Europe Theme - Minimalist/Cold Accents */
+.europe-theme .shop-banner {
+    background: linear-gradient(135deg, #e6f2fd 0%, #f7f7f7 100%);
+}
+
+.europe-theme .region-badge {
+    background: #4682b4;
+}
+
+/* Grid Adjustments for Product Info with Currency */
+.shop-card-wrapper .product-info p {
+    padding-left: 18px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1200px) {
+    .shop-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 900px) {
+    .shop-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .shop-controls {
+        flex-direction: column;
+        gap: 20px;
+        align-items: flex-start;
+    }
+
+    .banner-content h1 {
+        font-size: 42px;
+    }
+
+    .banner-content p {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 640px) {
+    .shop-container {
+        padding-top: 20px;
+    }
+
+    .shop-banner {
+        height: 380px;
+        border-radius: 30px;
+        margin-bottom: 40px;
+    }
+
+    .banner-content {
+        padding: 0 15px;
+    }
+
+    .banner-content h1 {
+        font-size: 32px;
+        letter-spacing: -1px;
+        margin-bottom: 15px;
+    }
+
+    .banner-content p {
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    .filter-group {
+        display: flex;
+        overflow-x: auto;
+        width: 100%;
+        padding-bottom: 10px;
+        gap: 10px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        /* Hide scrollbar Firefox */
+    }
+
+    .filter-group::-webkit-scrollbar {
+        display: none;
+        /* Hide scrollbar Chrome/Safari */
+    }
+
+    .filter-group button {
+        flex-shrink: 0;
+        padding: 8px 18px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .shop-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .shop-card-wrapper {
+        width: 100%;
+    }
+
+    .currency-overlay {
+        font-size: 14px;
+        bottom: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .banner-content h1 {
+        font-size: 28px;
+    }
+
+    .shop-banner {
+        height: 320px;
+    }
+}
